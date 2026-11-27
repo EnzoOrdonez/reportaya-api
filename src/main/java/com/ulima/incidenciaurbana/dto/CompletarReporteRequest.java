@@ -16,7 +16,7 @@ public class CompletarReporteRequest {
     private String comentarioResolucion;
 
     @NotNull(message = "Las fotos son obligatorias")
-    @Size(max = 5, message = "Puede adjuntar hasta 5 fotos")
+    @Size(min = 1, max = 3, message = "Adjunta entre 1 y 3 fotos de la solución")
     private List<FotoRequestInline> fotos;
 
     public CompletarReporteRequest() {

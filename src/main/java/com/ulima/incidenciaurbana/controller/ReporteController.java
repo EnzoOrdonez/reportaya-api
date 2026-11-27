@@ -39,6 +39,7 @@ public class ReporteController {
     private final IReporteService reporteService;
     private final IReporteQueryService queryService;
     private final IFotoService fotoService;
+    private static final int MAX_FOTOS_POR_TIPO = 3;
 
     @Autowired
     public ReporteController(IReporteService reporteService, IReporteQueryService queryService,
@@ -165,6 +166,13 @@ public class ReporteController {
         boolean esDueno = RequestAuth.isSelf(request, reporte.getCuentaId());
         if (!esOperador && !(esDueno && tipo == TipoFoto.INICIAL)) {
             throw new ForbiddenException("No puedes adjuntar fotos a este reporte.");
+        }
+        // RF-06: de una a tres fotografias por reporte.
+        long fotosDelTipo = reporte.getFotos() == null ? 0
+                : reporte.getFotos().stream().filter(f -> f.getTipo() == tipo).count();
+        if (fotosDelTipo >= MAX_FOTOS_POR_TIPO) {
+            return ResponseEntity.badRequest().body(Map.of("error",
+                    "El reporte ya tiene " + MAX_FOTOS_POR_TIPO + " fotos " + tipo + "; no se pueden agregar mas."));
         }
 
         try {

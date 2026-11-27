@@ -3,6 +3,7 @@ package com.ulima.incidenciaurbana.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
@@ -31,9 +32,11 @@ public class CuentaDTO {
     
     @NotBlank(message = "El DNI es obligatorio")
     @Size(min = 8, max = 8, message = "El DNI debe tener 8 dígitos")
+    @Pattern(regexp = "\\d{8}", message = "El DNI debe tener 8 dígitos numéricos")
     private String dni;
     
     @NotBlank(message = "El teléfono es obligatorio")
+    @Pattern(regexp = "\\d{9}", message = "El teléfono debe tener 9 dígitos numéricos")
     private String telefono;
     
     @NotBlank(message = "El correo es obligatorio")

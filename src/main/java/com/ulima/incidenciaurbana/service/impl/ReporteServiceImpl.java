@@ -239,7 +239,7 @@ public class ReporteServiceImpl implements IReporteService {
             d = d.trim();
             return d.length() > 500 ? d.substring(0, 500) : d;
         }
-        return String.format(java.util.Locale.US, "Ubicacion %.5f, %.5f",
+        return String.format(java.util.Locale.US, "Ubicación %.5f, %.5f",
                 dto.getUbicacion().getLatitud(), dto.getUbicacion().getLongitud());
     }
 }

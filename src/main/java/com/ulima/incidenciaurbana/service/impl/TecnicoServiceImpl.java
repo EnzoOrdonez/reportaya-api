@@ -115,7 +115,15 @@ public class TecnicoServiceImpl implements ITecnicoService {
         }
 
         for (CompletarReporteRequest.FotoRequestInline fotoRequest : request.getFotos()) {
-            fotoService.subirFoto(reporteId, fotoRequest.getArchivoBase64(), TipoFoto.FINAL, fotoRequest.getDescripcion());
+            try {
+                fotoService.subirFoto(reporteId, fotoRequest.getArchivoBase64(), TipoFoto.FINAL, fotoRequest.getDescripcion());
+            } catch (IllegalArgumentException e) {
+                throw e;
+            } catch (RuntimeException e) {
+                // Foto corrupta o demasiado grande: es un error del cliente (400). La
+                // transaccion se revierte y el reporte sigue en REVISION sin fotos FINAL.
+                throw new IllegalArgumentException(e.getMessage(), e);
+            }
         }
 
         reporte.setComentarioResolucion(request.getComentarioResolucion());
