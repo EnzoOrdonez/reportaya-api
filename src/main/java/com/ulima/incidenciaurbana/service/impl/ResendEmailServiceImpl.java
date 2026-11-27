@@ -93,7 +93,7 @@ public class ResendEmailServiceImpl implements IEmailService {
         // Con API key no se registra: quien lea los logs no debe poder cambiar contrasenas.
         enviarCorreo(
                 correo,
-                "Tu codigo para restablecer la contrasena de ReportaYA",
+                "Tu código para restablecer la contraseña de ReportaYA",
                 construirHtmlRecuperacion(nombre, token),
                 construirTextoRecuperacion(nombre, token),
                 token,

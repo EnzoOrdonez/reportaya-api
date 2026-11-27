@@ -99,19 +99,19 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void restablecerContrasena(String token, String nuevaContrasena) {
         if (token == null || token.trim().isEmpty()) {
-            throw new RuntimeException("El token de recuperacion es obligatorio");
+            throw new RuntimeException("El código de recuperación es obligatorio");
         }
         if (nuevaContrasena == null || nuevaContrasena.length() < 6) {
-            throw new RuntimeException("La contrasena debe tener al menos 6 caracteres");
+            throw new RuntimeException("La contraseña debe tener al menos 6 caracteres");
         }
 
         Cuenta cuenta = cuentaRepository.findByTokenRecuperacion(token.trim())
-                .orElseThrow(() -> new RuntimeException("Codigo de recuperacion invalido o ya utilizado"));
+                .orElseThrow(() -> new RuntimeException("Código de recuperación inválido o ya utilizado"));
 
         if (cuenta.tokenRecuperacionExpirado()) {
             cuenta.limpiarTokenRecuperacion();
             cuentaRepository.save(cuenta);
-            throw new RuntimeException("El codigo de recuperacion ha expirado. Solicita uno nuevo.");
+            throw new RuntimeException("El código de recuperación ha expirado. Solicita uno nuevo.");
         }
 
         cuenta.cambiarContrasena(passwordEncoder.encode(nuevaContrasena));

@@ -100,7 +100,7 @@ class ReporteServiceImplTest {
     @Test
     @DisplayName("Sin ubicacion o sin coordenadas no se crea el reporte")
     void ubicacionObligatoria() {
-        assertThatThrownBy(() -> servicio.crearReporte(dto("Poste", "Desc", null, null, null))).hasMessageContaining("ubicacion");
+        assertThatThrownBy(() -> servicio.crearReporte(dto("Poste", "Desc", null, null, null))).hasMessageContaining("ubicación");
         assertThatThrownBy(() -> servicio.crearReporte(dto("Poste", "Desc", null, -77.0, "Lima"))).hasMessageContaining("latitud");
     }
 

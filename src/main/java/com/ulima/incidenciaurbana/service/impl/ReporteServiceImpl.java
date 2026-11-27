@@ -49,9 +49,9 @@ public class ReporteServiceImpl implements IReporteService {
     public ReporteDTO crearReporte(ReporteDTO reporteDTO) {
         validarTextos(reporteDTO);
         if (reporteDTO.getUbicacion() == null)
-            throw new RuntimeException("La ubicacion es obligatoria para crear un reporte");
+            throw new RuntimeException("La ubicación es obligatoria para crear un reporte");
         if (reporteDTO.getUbicacion().getLatitud() == null || reporteDTO.getUbicacion().getLongitud() == null)
-            throw new RuntimeException("La latitud y longitud son obligatorias en la ubicacion");
+            throw new RuntimeException("La latitud y longitud son obligatorias en la ubicación");
         if (reporteDTO.getCuentaId() == null)
             throw new RuntimeException("El ID de la cuenta es obligatorio");
 
@@ -95,9 +95,9 @@ public class ReporteServiceImpl implements IReporteService {
         }
 
         if (reporteDTO.getUbicacion() == null)
-            throw new RuntimeException("La ubicacion es obligatoria");
+            throw new RuntimeException("La ubicación es obligatoria");
         if (reporteDTO.getUbicacion().getLatitud() == null || reporteDTO.getUbicacion().getLongitud() == null)
-            throw new RuntimeException("La latitud y longitud son obligatorias en la ubicacion");
+            throw new RuntimeException("La latitud y longitud son obligatorias en la ubicación");
 
         Ubicacion ubicacion = reporte.getUbicacion();
         ubicacion.setLatitud(reporteDTO.getUbicacion().getLatitud());
@@ -165,19 +165,19 @@ public class ReporteServiceImpl implements IReporteService {
 
         if (reporte.getEstado() != EstadoReporte.REVISION) {
             throw new RuntimeException(
-                    "El reporte debe estar en estado REVISION para asignar tecnico. Estado actual: "
+                    "El reporte debe estar en estado REVISION para asignar técnico. Estado actual: "
                             + reporte.getEstado());
         }
 
         Tecnico tecnico = tecnicoRepository.findById(tecnicoId)
-                .orElseThrow(() -> new RuntimeException("Tecnico no encontrado con id: " + tecnicoId));
+                .orElseThrow(() -> new RuntimeException("Técnico no encontrado con id: " + tecnicoId));
 
         reporte.setTecnico(tecnico);
         reporte = reporteRepository.save(reporte);
 
         notificationService.enviarNotificacion(reporte.getCuenta().getId(),
-                "Tecnico Asignado",
-                "Se ha asignado un tecnico a tu reporte '" + reporte.getTitulo() + "'");
+                "Técnico asignado",
+                "Se ha asignado un técnico a tu reporte '" + reporte.getTitulo() + "'");
 
         return queryService.convertirADTO(reporte);
     }
@@ -208,12 +208,12 @@ public class ReporteServiceImpl implements IReporteService {
      */
     private void validarTransicion(EstadoReporte actual, EstadoReporte nuevo) {
         if (nuevo == EstadoReporte.RECHAZADO) {
-            throw new RuntimeException("Para rechazar un reporte usa la accion Rechazar (requiere motivo)");
+            throw new RuntimeException("Para rechazar un reporte usa la acción Rechazar (requiere motivo)");
         }
         boolean ok = (actual == EstadoReporte.PENDIENTE && nuevo == EstadoReporte.REVISION)
                 || (actual == EstadoReporte.REVISION && nuevo == EstadoReporte.FINALIZADO);
         if (!ok) {
-            throw new RuntimeException("Transicion no permitida: " + actual + " -> " + nuevo);
+            throw new RuntimeException("Transición no permitida: " + actual + " -> " + nuevo);
         }
     }
 
@@ -222,9 +222,9 @@ public class ReporteServiceImpl implements IReporteService {
         String titulo = dto.getTitulo() == null ? "" : dto.getTitulo().trim();
         String descripcion = dto.getDescripcion() == null ? "" : dto.getDescripcion().trim();
         if (titulo.isEmpty()) throw new RuntimeException("El titulo es obligatorio");
-        if (descripcion.isEmpty()) throw new RuntimeException("La descripcion es obligatoria");
+        if (descripcion.isEmpty()) throw new RuntimeException("La descripción es obligatoria");
         if (titulo.length() > 255) throw new RuntimeException("El titulo no puede superar 255 caracteres");
-        if (descripcion.length() > 1000) throw new RuntimeException("La descripcion no puede superar 1000 caracteres");
+        if (descripcion.length() > 1000) throw new RuntimeException("La descripción no puede superar 1000 caracteres");
         dto.setTitulo(titulo);
         dto.setDescripcion(descripcion);
     }

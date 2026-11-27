@@ -56,7 +56,7 @@ public class CuentaServiceImpl implements ICuentaService {
 
         // Duplicados: mensaje claro en vez del error SQL de la restriccion UNIQUE.
         if (dto.getUsuario() != null && cuentaRepository.existsByUsuarioIgnoreCase(dto.getUsuario().trim())) {
-            throw new IllegalArgumentException("El usuario ya esta en uso. Elige otro.");
+            throw new IllegalArgumentException("El usuario ya está en uso. Elige otro.");
         }
         if (dto.getDni() != null && cuentaRepository.existsByPersonaDni(dto.getDni().trim())) {
             throw new IllegalArgumentException("Ya existe una cuenta con ese DNI.");
@@ -112,11 +112,11 @@ public class CuentaServiceImpl implements ICuentaService {
 
         Cuenta cuenta = cuentaRepository.findByTokenVerificacion(token)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Enlace de verificacion invalido o ya utilizado"));
+                        "Enlace de verificación inválido o ya utilizado"));
 
         if (cuenta.tokenVerificacionExpirado()) {
             throw new IllegalArgumentException(
-                    "El enlace de verificacion ha expirado. Solicita uno nuevo.");
+                    "El enlace de verificación ha expirado. Solicita uno nuevo.");
         }
 
         cuenta.confirmarVerificacion();

@@ -29,7 +29,7 @@ public class AuthController {
     public ResponseEntity<?> recuperarPassword(@RequestBody Map<String, String> body) {
         try {
             authService.solicitarRecuperacion(body.get("correo"));
-            return ResponseEntity.ok(Map.of("message", "Si el correo esta registrado, te enviamos un codigo de recuperacion"));
+            return ResponseEntity.ok(Map.of("message", "Si el correo está registrado, te enviamos un código de recuperación"));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", ApiErrores.mensaje(e)));
         }
@@ -43,7 +43,7 @@ public class AuthController {
                 nuevaContrasena = body.get("password");
             }
             authService.restablecerContrasena(body.get("token"), nuevaContrasena);
-            return ResponseEntity.ok(Map.of("message", "Contrasena restablecida exitosamente"));
+            return ResponseEntity.ok(Map.of("message", "Contraseña restablecida exitosamente"));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", ApiErrores.mensaje(e)));
         }

@@ -42,7 +42,7 @@ public class JwtInterceptor implements HandlerInterceptor {
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType("application/json");
-            response.getWriter().write("{\"error\":\"Token invalido o expirado\"}");
+            response.getWriter().write("{\"error\":\"Token inválido o expirado\"}");
             return false;
         }
     }
