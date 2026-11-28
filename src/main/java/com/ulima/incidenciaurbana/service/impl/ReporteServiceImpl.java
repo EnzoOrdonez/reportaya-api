@@ -17,6 +17,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ReporteServiceImpl implements IReporteService {
 
+    public static final int TITULO_MIN = 5;
+    public static final int TITULO_MAX = 100;
+    public static final int DESCRIPCION_MIN = 20;
+    public static final int DESCRIPCION_MAX = 1000;
+
+
     private final ReporteRepository reporteRepository;
     private final CuentaRepository cuentaRepository;
     private final TecnicoRepository tecnicoRepository;
@@ -221,10 +227,13 @@ public class ReporteServiceImpl implements IReporteService {
     private void validarTextos(ReporteDTO dto) {
         String titulo = dto.getTitulo() == null ? "" : dto.getTitulo().trim();
         String descripcion = dto.getDescripcion() == null ? "" : dto.getDescripcion().trim();
-        if (titulo.isEmpty()) throw new RuntimeException("El titulo es obligatorio");
+        // HU-03 CA1: título de 5 a 100 caracteres y descripción de 20 a 1000.
+        if (titulo.isEmpty()) throw new RuntimeException("El título es obligatorio");
         if (descripcion.isEmpty()) throw new RuntimeException("La descripción es obligatoria");
-        if (titulo.length() > 255) throw new RuntimeException("El titulo no puede superar 255 caracteres");
-        if (descripcion.length() > 1000) throw new RuntimeException("La descripción no puede superar 1000 caracteres");
+        if (titulo.length() < TITULO_MIN || titulo.length() > TITULO_MAX)
+            throw new RuntimeException("El título debe tener entre " + TITULO_MIN + " y " + TITULO_MAX + " caracteres");
+        if (descripcion.length() < DESCRIPCION_MIN || descripcion.length() > DESCRIPCION_MAX)
+            throw new RuntimeException("La descripción debe tener entre " + DESCRIPCION_MIN + " y " + DESCRIPCION_MAX + " caracteres");
         dto.setTitulo(titulo);
         dto.setDescripcion(descripcion);
     }

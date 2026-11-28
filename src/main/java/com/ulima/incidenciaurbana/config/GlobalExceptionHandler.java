@@ -42,6 +42,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", ex.getMessage()));
     }
 
+    @ExceptionHandler(com.ulima.incidenciaurbana.exception.TooManyAttemptsException.class)
+    public ResponseEntity<?> handleTooManyAttempts(RuntimeException ex) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(Map.of("error", ex.getMessage()));
+    }
+
     @ExceptionHandler(com.ulima.incidenciaurbana.exception.EmailNotVerifiedException.class)
     public ResponseEntity<?> handleEmailNotVerified(RuntimeException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", ex.getMessage()));
